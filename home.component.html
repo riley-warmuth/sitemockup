@@ -1,0 +1,59 @@
+<div class="container py-5">
+  <h1 class="mb-3">Find answers across CMDB, Datadog, and Splunk</h1>
+  <p class="text-muted mb-5">Ask questions in plain language or explore data directly.</p>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">CMDB Applications</h5>
+          <p class="card-text">Ownership, support groups, descriptions, comments.</p>
+          <a routerLink="/cmdb/applications" class="btn btn-primary">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Datadog Host Tags</h5>
+          <p class="card-text">Host metadata, tags, environments, teams.</p>
+          <a routerLink="/datadog/hosts" class="btn btn-primary">Explore</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title">Splunk Mappings</h5>
+          <p class="card-text">Dashboards and saved searches by application.</p>
+          <a routerLink="/splunk/mappings" class="btn btn-primary">Explore</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="my-5">
+
+  <h4>Ask a question</h4>
+  <div class="card p-4 shadow-sm">
+    <div class="row g-3">
+      <div class="col-md-3">
+        <select class="form-select">
+          <option>CMDB Applications</option>
+          <option>CMDB Servers</option>
+          <option>Datadog Hosts</option>
+          <option>AWS Accounts</option>
+          <option>Splunk Mappings</option>
+        </select>
+      </div>
+      <div class="col-md-7">
+        <input class="form-control" placeholder="Example: Show me all prod apps owned by Payments">
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-primary w-100">Run Query</button>
+      </div>
+    </div>
+  </div>
+</div>
