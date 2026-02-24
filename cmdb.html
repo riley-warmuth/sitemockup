@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CMDB Applications</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="fake-data.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container py-4">
+    <h1>CMDB Applications</h1>
+
+    <input id="search" class="form-control my-3" placeholder="Search applications...">
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Name</th><th>Owner</th><th>Support Group</th><th>Description</th>
+            </tr>
+        </thead>
+        <tbody id="appTable"></tbody>
+    </table>
+</div>
+
+<script>
+function renderApps(filter = "") {
+    const tbody = document.getElementById("appTable");
+    tbody.innerHTML = "";
+
+    cmdbApps
+        .filter(app => app.name.toLowerCase().includes(filter.toLowerCase()))
+        .forEach(app => {
+            tbody.innerHTML += `
+                <tr>
+                    <td>${app.name}</td>
+                    <td>${app.owner}</td>
+                    <td>${app.supportGroup}</td>
+                    <td>${app.description}</td>
+                </tr>`;
+        });
+}
+
+document.getElementById("search").addEventListener("input", e => {
+    renderApps(e.target.value);
+});
+
+renderApps();
+</script>
+
+</body>
+</html>
